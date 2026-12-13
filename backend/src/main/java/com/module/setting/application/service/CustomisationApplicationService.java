@@ -136,7 +136,8 @@ public class CustomisationApplicationService implements
     /**
      * 解析當前登入使用者帳號
      * <p>
-     * 優先自 {@link UserContextHolder} 取得執行緒上下文中的使用者帳號，若無則回退預設使用者 "nickgh.zhang@cw.com"。
+     * 優先自 {@link UserContextHolder} 取得執行緒上下文中的使用者帳號，若無則回退預設使用者
+     * "nickgh.zhang@cw.com"。
      * </p>
      *
      * @return 使用者帳號
