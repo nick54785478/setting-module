@@ -264,32 +264,32 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-    subgraph S1 [場景一：系統啟動 (System Startup)]
-        A[Spring Boot 啟動完成] --> B{檢查 setting.init.enabled?}
-        B -- true --> C[SettingDataInitializer 觸發]
-        B -- false --> D[略過啟動初始化]
-        C --> E1[階段一：initCategories]
-        C --> E2[階段二：initDefaultSettings]
+    subgraph S1["場景一：系統啟動 (System Startup)"]
+        A["Spring Boot 啟動完成"] --> B{"檢查 setting.init.enabled?"}
+        B -- "true" --> C["SettingDataInitializer 觸發"]
+        B -- "false" --> D["略過啟動初始化"]
+        C --> E1["階段一：initCategories"]
+        C --> E2["階段二：initDefaultSettings"]
     end
 
-    subgraph Phase1 [階段一：元資料維度字典初始化]
-        E1 --> F1[檢查 setting_category 是否存在 SYSTEM 維度]
-        F1 -- 已存在 --> G1[跳過]
-        F1 -- 不存在 --> H1[寫入唯一 SYSTEM 基礎維度]
-        G1 --> EndP1[維度字典就緒]
+    subgraph Phase1["階段一：元資料維度字典初始化"]
+        E1 --> F1["檢查 setting_category 是否存在 SYSTEM 維度"]
+        F1 -- "已存在" --> G1["跳過"]
+        F1 -- "不存在" --> H1["寫入唯一 SYSTEM 基礎維度"]
+        G1 --> EndP1["維度字典就緒"]
         H1 --> EndP1
     end
 
-    subgraph Phase2 [階段二：業務功能設定初始化 (純淨無假資料)]
-        E2 --> F2[讀取 SettingSeedTemplate.getDefaultTemplates]
-        F2 --> G2{範本清單項目 (預設 0 筆)}
-        G2 -- 遍歷完成 --> H2[輸出統計日誌 (新增 0 筆)]
+    subgraph Phase2["階段二：業務功能設定初始化 (純淨無假資料)"]
+        E2 --> F2["讀取 SettingSeedTemplate.getDefaultTemplates"]
+        F2 --> G2{"範本清單項目 (預設 0 筆)"}
+        G2 -- "遍歷完成" --> H2["輸出統計日誌 (新增 0 筆)"]
     end
 
-    subgraph Manual [後續運維：手動配置階段]
-        EndP1 -.-> M1[維運人員登入「元資料字典」頁面]
-        M1 -.-> M2[手動新增 ROLE, GROUP, FUNCTION 等業務維度]
-        M2 -.-> M3[於「功能設定管理」手動配置各模組參數]
+    subgraph Manual["後續運維：手動配置階段"]
+        EndP1 -.-> M1["維運人員登入「元資料字典」頁面"]
+        M1 -.-> M2["手動新增 ROLE, GROUP, FUNCTION 等業務維度"]
+        M2 -.-> M3["於「功能設定管理」手動配置各模組參數"]
     end
 ```
 

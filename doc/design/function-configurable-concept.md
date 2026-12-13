@@ -143,13 +143,13 @@ sequenceDiagram
     participant Service as SettingApplicationService
 
     User->>Interceptor: 發起 HTTP API 請求
-    Note over Interceptor: 自動注入 X-Tenant-Id: CW<br/>自動注入 X-Username: nickgh.zhang@cw.com
+    Note over Interceptor: 自動注入 X-Tenant-Id = CW<br/>自動注入 X-Username = nickgh.zhang@cw.com
     Interceptor->>Filter: 傳遞包含 Header 的 Request
     Filter->>Holder: 解析並設置 Tenant 與 Username
     Filter->>Service: 呼叫業務用例 (UseCase)
     Service->>Holder: 依據 Context 自動取得租戶執行業務
     Service-->>Filter: 回傳結果
-    Note over Filter: finally { UserContextHolder.clear(); }
+    Note over Filter: finally 清除 ThreadLocal (UserContextHolder.clear)
     Filter-->>User: 回傳 200/201 JSON Response
 ```
 
